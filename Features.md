@@ -22,14 +22,20 @@ class RGBColors
 But that doesn't really help us represent the color itself -- just identify it.  We still need some other sort of mapping between each identifier and the red, blue, and green values of each.  Very messy. Very difficult to maintain. Enter php-enum!  Each value of an Enum implementation can contain a series of meaningful, immutable, values which help to represent the entity.
 
 ```php
-// php-enum implementation
+/**
+ *  php-enum implementation _instead of_ class constants.
+ *
+ * @method static RED()
+ * @method static BLUE()
+ * ...
+ */
 class RGBColor
 {
   use TEnum;
   ...
 }
 
-$color = RGBColor.RED();
+$color = RGBColor::RED();
 $color->getRed();   // 255
 $color->getGreen(); // 0
 $color->getBlue();  // 0
