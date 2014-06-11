@@ -23,7 +23,11 @@ But that doesn't really help us represent the color itself -- just identify it. 
 
 ```php
 /**
- *  php-enum implementation _instead of_ class constants.
+ * php-enum implementation _instead of_ class constants.
+ *
+ * Enum names are represented as dynamic methods. They do not exist
+ * in code thanks to the __callStatic() magic method. To help IDEs
+ * we SHOULD use the @method annotation to declare all possible values.
  *
  * @method static RGBColor YELLOW()
  * @method static RGBColor WHITE()
