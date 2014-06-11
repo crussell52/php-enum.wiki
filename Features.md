@@ -130,7 +130,7 @@ Want to paint a help screen which lists all of the available colors? Again, we f
 ```php
 foreach (RGBColor::getValues() as $color)
 {
-  echo "<div style='background-color:$color->getHtmlCode()'>$color->getName()</div>";
+  echo '<div style="background-color:' . $color->getHtmlCode() . '">' . $color->getName() . '</div>';
 }
 ```
 
