@@ -25,8 +25,8 @@ But that doesn't really help us represent the color itself -- just identify it. 
 /**
  *  php-enum implementation _instead of_ class constants.
  *
- * @method static YELLOW()
- * @method static WHITE()
+ * @method static RGBColor YELLOW()
+ * @method static RGBColor WHITE()
  * ...
  */
 class RGBColor
