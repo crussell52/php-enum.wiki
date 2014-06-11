@@ -9,6 +9,7 @@ At bare minimum, this is what php-enum offers.  There are times where a simple v
 We could create some class constants that identify what colors are available, such as this:
 
 ```php
+// Class Constants
 class RGBColors
 {
   const RED = 1;
@@ -21,6 +22,12 @@ class RGBColors
 But that doesn't really help us represent the color itself -- just identify it.  We still need some other sort of mapping between each identifier and the red, blue, and green values of each.  Very messy. Very difficult to maintain. Enter php-enum!  Each value of an Enum implementation can contain a series of meaningful, immutable, values which help to represent the entity.
 
 ```php
+// php-enum implementation
+class RGBColor
+{
+  use TEnum;
+  ...
+}
 
 $color = RGBColor.RED();
 $color->getRed();   // 255
