@@ -28,6 +28,6 @@ In the example of colors, it is obvious that red is red and blue is blue. That i
 
 However, there is much more to a color than the "identifiers" that constants can offer. Each color has an immutable red, green, and blue value.  Trying to represent this complex, constant structure with traditional constants is impractical if not infeasible. This is where php-enum comes into play. An Enum can be described as:
 
-**"A finite set of values, known prior to runtime, which are each represented by a complex structure comprised SOLELY of constant values"**
+> **A finite set of values, known prior to runtime, which are each represented by a complex structure comprised SOLELY of constant values. **
 
 This project strives to provide a way to solve for this every-day concept.
