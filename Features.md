@@ -54,7 +54,7 @@ But, because every Enum value is an object instance of the Enum implentation, it
 
 ```php
 
-$color = RBGColor.YELLOW();
+$color = RBGColor::YELLOW();
 $color->getHtmlCode(); // #ffff00
 
 ```
@@ -113,7 +113,7 @@ switch ($color)
 Want to paint a help screen which lists all of the available colors? Again, we find ourselves in Reflection-land if we use a identifiers defined by class constants. But, php-enum makes it easy!
 
 ```php
-foreach (RGBColor.getValues() as $color)
+foreach (RGBColor::getValues() as $color)
 {
   echo "<div style='background-color:$color->getHtmlCode()'>$color->getName()</div>";
 }
