@@ -12,8 +12,8 @@ We could create some class constants that identify what colors are available, su
 // Class Constants
 class RGBColors
 {
-  const RED = 1;
-  const BLUE = 2;
+  const YELLOW = 1;
+  const WHITE = 2;
   ...
 }
 
@@ -25,33 +25,37 @@ But that doesn't really help us represent the color itself -- just identify it. 
 /**
  *  php-enum implementation _instead of_ class constants.
  *
- * @method static RED()
- * @method static BLUE()
+ * @method static YELLOW()
+ * @method static WHITE()
  * ...
  */
 class RGBColor
 {
+  // Bring in core functionality
   use TEnum;
+
+  // Define getters
+  public function getRed() { ... }
   ...
 }
 
-$color = RGBColor::RED();
+$color = RGBColor::YELLOW();
 $color->getRed();   // 255
-$color->getGreen(); // 0
+$color->getGreen(); // 255
 $color->getBlue();  // 0
 
 ``` 
 
 ## Ability to operate on internal values
 
-When working with rgb colors for web-development it would be extremely useful to be able to convert one to an html color code (e.g. #ff0000).  With simple "identifiers" in the form of constants, this involves a big, long messy mapping and a utility method for performing the lookup and generating the html code.
+When working with rgb colors for web-development it would be extremely useful to be able to convert one to an html color code (e.g. #ffff00).  With simple "identifiers" in the form of constants, this involves a big, long messy mapping and a utility method for performing the lookup and generating the html code.
 
 But, because every Enum value is an object instance of the Enum implentation, it can expose useful methods.
 
 ```php
 
-$color = RBGColor.RED();
-$color->getHtmlCode(); // #ff0000
+$color = RBGColor.YELLOW();
+$color->getHtmlCode(); // #ffff00
 
 ```
 
@@ -86,14 +90,16 @@ Logic is kind of important for what we do. Identifiers make it easy for us to do
 There is a rule built into php-enum that says every time an Enum value is retrieved it must be identical to all other retrieved values by the same name.  What does that mean?  Simply put:
 
 ```php
-RGBColor::RED() === RGBColor::RED()
+RGBColor::YELLOW() === RGBColor::YELLOW()
 ```
 
 That means we can do conditionals and switch blocks just fine!
 
 ```php
+// Use in conditional
 if ($color === RGBColor::BLUE()) { ... }
 
+// Use in switch block
 switch ($color)
 {
   case RGBColor::YELLOW():
