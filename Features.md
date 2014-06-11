@@ -36,7 +36,7 @@ But that doesn't really help us represent the color itself -- just identify it. 
 class RGBColor
 {
   // Bring in core functionality
-  use TEnum;
+  use crusell52/enum/TEnum;
 
   // Define getters
   public function getRed() { ... }
@@ -62,6 +62,12 @@ When working with rgb colors for web-development it would be extremely useful to
 But, because every Enum value is an object instance of the Enum implentation, it can expose useful methods.
 
 ```php
+
+class RGBColor
+{
+  ...
+  public function getHtmlCode() { ... }
+}
 
 $color = RBGColor::YELLOW();
 $color->getHtmlCode(); // #ffff00
