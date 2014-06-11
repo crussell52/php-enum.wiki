@@ -43,7 +43,12 @@ class RGBColor
   ...
 }
 
+// Invoking RGBColor::YELLOW() provides an instance of RBGColor which
+// represents the color yellow.
 $color = RGBColor::YELLOW();
+
+// Because we have an instance of RGBColor, we can get the amount of 
+// red, green, and blue which define the color yellow.
 $color->getRed();   // 255
 $color->getGreen(); // 255
 $color->getBlue();  // 0
