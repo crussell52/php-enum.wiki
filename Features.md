@@ -101,7 +101,8 @@ class ChatColor
 {
     ...
     public function getHTMLHexCode() {
-        // Credit to: http://bavotasan.com/2011/convert-hex-color-to-rgb-using-php/
+        // Algorithm from: 
+        // http://bavotasan.com/2011/convert-hex-color-to-rgb-using-php/
         $hex = "#";
         $hex .= str_pad(dechex($rgb[0]), 2, "0", STR_PAD_LEFT);
         $hex .= str_pad(dechex($rgb[1]), 2, "0", STR_PAD_LEFT);
@@ -166,7 +167,7 @@ switch ($color)
 
 ** Important Note **
 
-tldr; Never use PHP's _identical_ operator (`===`) when comparing php-enum values. Instead, use the _equals_ operator (`==`).
+**tldr;** Never use PHP's _identical_ operator (`===`) when comparing php-enum values. Instead, use the _equals_ operator (`==`).
 
 Internally, php-enum will re-use the same instance every time a specific enum value is requested. So, _identical_ comparisons will often evaluate to `true`:
 
