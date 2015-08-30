@@ -1,44 +1,49 @@
 # Features 
 
-This page discusses the features of this project. Each feature is explained in terms of problem/solution instead of in a simple list.
+This page discusses the features of this project. Each feature is explained in terms of problem/solution.
 
 ## Representation of a set of related, complex constants which share the same structure.
 
-At bare minimum, this is what php-enum offers.  There are times where a simple value is not enough to describe an immutable constant. For example a set of available RGBColors which are used for a chat program. 
-
-We could create some class constants that identify what colors are available, such as this:
+A set of simple values, such as _behavior options_, can be easily expressed using a set of constants:
 
 ```php
-// Class Constants
-class RGBColors
+class DataProvider 
 {
-  const YELLOW = 1;
-  const WHITE = 2;
-  ...
-}
+    const OPTION_TRIM_WHITEPSACE = 1;
+    const OPTION_NULLIFY_EMPTY_STRING = 2;
+    const OPTION_EXCEPTION_IF_MISSING = 4;
 
+    public function getDataValue($key, $options = 0) { ... }
+}
 ```
 
-But that doesn't really help us represent the color itself -- just identify it.  We still need some other sort of mapping between each identifier and the red, blue, and green values of each.  Very messy. Very difficult to maintain. Enter php-enum!  Each value of an Enum implementation can contain a series of meaningful, immutable, values which help to represent the entity.
+This is a sufficient solution since we just need to _identify_ each option. `getDataValue()` simply needs to react differently based on which options are given. If it receives an unknown option, it would (typically) just be ignored.
+
+However, this solution does not work as well for defining a set of available colors for use in a chat application. We could use class constants to define identifiers for each available color but that doesn't really help us represent the color. Enter php-enum!
 
 ```php
 /**
- * php-enum implementation _instead of_ class constants.
+ * php-enum implementation instead of class constants.
  *
  * Enum names are represented as dynamic methods. They do not exist
- * in code thanks to the __callStatic() magic method. To help IDEs
- * we SHOULD use the @method annotation to declare all possible values.
+ * in code thanks to the __callStatic() magic method. We SHOULD
+ * always declare them using phpDoc annotations so that they appear 
+ * as part of exported docs and to provide code completion in our
+ * IDE. 
  *
- * @method static RGBColor YELLOW()
- * @method static RGBColor WHITE()
+ * @method static ChatColor LIGHT_RED()
+ * @method static ChatColor DARK_BROWN()
  * ...
  */
-class RGBColor
+class ChatColor
 {
   // Bring in core functionality
   use crusell52/enum/TEnum;
 
+  
+
   // Define getters
+  public function getHexCode() { ... }
   public function getRed() { ... }
   ...
 }
