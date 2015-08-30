@@ -101,12 +101,12 @@ class ChatColor
 {
     ...
     public function getHTMLHexCode() {
-        // Algorithm from: 
+        // Original algorithm from: 
         // http://bavotasan.com/2011/convert-hex-color-to-rgb-using-php/
         $hex = "#";
-        $hex .= str_pad(dechex($rgb[0]), 2, "0", STR_PAD_LEFT);
-        $hex .= str_pad(dechex($rgb[1]), 2, "0", STR_PAD_LEFT);
-        $hex .= str_pad(dechex($rgb[2]), 2, "0", STR_PAD_LEFT);
+        $hex .= str_pad(dechex($this->_redValue), 2, "0", STR_PAD_LEFT);
+        $hex .= str_pad(dechex($this->_greenValue), 2, "0", STR_PAD_LEFT);
+        $hex .= str_pad(dechex($this->_blueValue), 2, "0", STR_PAD_LEFT);
 
         return $hex; // returns the hex value including the number sign (#)
     }
@@ -165,7 +165,7 @@ switch ($color)
 }
 ```
 
-** Important Note **
+**Important Note**
 
 **tldr;** Never use PHP's _identical_ operator (`===`) when comparing php-enum values. Instead, use the _equals_ operator (`==`).
 
@@ -194,66 +194,11 @@ This is an unavoidable situation due to the limitations of user-land code's infl
 
 # Ability to loop over all available values.
 
-Want to paint a help screen which lists all of the available colors? Again, we find ourselves in Reflection-land if we use a identifiers defined by class constants. But, php-enum makes it easy!
+Want to paint a help screen which lists all of the available colors? Easy:
 
 ```php
-foreach (RGBColor::getValues() as $color)
+foreach (ChatColor::getValues() as $color)
 {
   echo '<div style="background-color:' . $color->getHtmlCode() . '">' . $color->getName() . '</div>';
-}
-```
-
-# Simple implementation
-
-It's not very useful if it is difficult to create.  Thanks to PHP >= 5.4 traits, implementation is pretty simple. Here is an implementation stub that provides all of the functionality discussed in this article.
-
-```php
-
-class RGBColor
-{
-  use crussell52\enum\TEnum;
-
-/**
- * @method static Color RED()
- * @method static Color GREEN()
- * @method static Color BLUE()
- * @method static Color YELLOW()
- * @method static Color WHITE()
- * @method static Color BLACK()
- */
-class RGBColor
-{
-  use TEnum;
-
-  private $_red;
-  private $_green;
-  private $_blue;
-
-  protected static function _initializeDefinitions()
-  {
-    // Definition provides red, green, and blue value (in that order)
-    self::$_definitions = [
-        'RED' => [255, 0, 0],
-        'GREEN' => [0, 255, 0],
-        ...
-    ];
-  }
-
-  protected function _populate(array $args)
-  {
-    // Definition provides red, green, and blue value (in that order)
-    $this->_red = $args[0];
-    $this->_green = $args[1];
-    $this->_blue = $args[2];
-  }
-
-  public function getRedValue() { ... }
-  
-  public function getGreenValue() { ... }
-  
-  public function getBlueValue() { ... }
-  
-  public function getHtmlCode() { ... }
-
 }
 ```
