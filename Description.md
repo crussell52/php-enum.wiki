@@ -14,9 +14,7 @@ Within the context of this implementation, you can think of them as a collection
 
 ## Why?
 
-I think the "why" is always important.  After all, I didn't wake up one morning and say, "Hey! Let's take a Java construct and cram it into PHP"...
-
-In software development a list of available values is inevitably necessary. These are often represented as class constants such as this:
+In software development a list of available values is often necessary. These are often represented as class constants such as this:
 
 ```php
 class ChatColors
@@ -30,7 +28,7 @@ class ChatColors
 
 Often, this is sufficient but there are some limitations of this approach.
 
-In the example of `ChatColors`, the constants successfully provide a way to uniquely and uniformly identify that you want your chat text to appear as light red or dark brown.  However, they don't give us any of the functional values of a chat color such as its HTML hex code or RGB values.
+In the example of `ChatColors`, the constants successfully provide a way to uniquely and uniformly identify that you want your chat text to appear as light red or dark brown.  However, they don't give us any of the functional attributes of a chat color such as its HTML hex code or RGB values.
 
 This is where php-enum comes into play; it provides a way to represent all of the immutable properties of the chat colors for use in an easy and familiar way... as a class instance.
 
