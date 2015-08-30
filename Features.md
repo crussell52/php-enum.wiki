@@ -2,7 +2,9 @@
 
 This page discusses the features of this project. Each feature is explained in terms of problem/solution.
 
-## Representation of a set of related, complex constants which share the same structure.
+## Representation of a set of complex constants which share the same structure.
+
+This is the primary feature of php-enum.
 
 A set of simple values, such as _behavior options_, can be easily expressed using a set of constants:
 
@@ -19,12 +21,16 @@ class DataProvider
 
 This is a sufficient solution since we just need to _identify_ each option. `getDataValue()` simply needs to react differently based on which options are given. If it receives an unknown option, it would (typically) just be ignored.
 
-However, this solution does not work as well for defining a set of available colors for use in a chat application. We could use class constants to define identifiers for each available color but that doesn't really help us represent the color. Enter php-enum!
+However, this solution does not work as well for defining a _complex constant_.
+
+Consider a chat application which allows the user to pick 1 of 10, predefined chat colors. Identification of the color, while important, would not be enough on its own. This is where php-enum can help.
+
+The `ChatColor` is considered a _complex constant_ because all of its attributes are constant. That is to say, the red, green, and blue values for the _light red_ chat color are **always** 255, 76, and 76 respectively. There is nothing that happens at run-time which can alter those values. All attributes of the `ChatColor` are immutable; they are constant.
+
+We can easily represent the full set of available `ChatColor` options using php-enum:
 
 ```php
-/**
- * php-enum implementation instead of class constants.
- *
+/** 
  * Enum names are represented as dynamic methods. They do not exist
  * in code thanks to the __callStatic() magic method. We SHOULD
  * always declare them using phpDoc annotations so that they appear 
@@ -33,32 +39,58 @@ However, this solution does not work as well for defining a set of available col
  *
  * @method static ChatColor LIGHT_RED()
  * @method static ChatColor DARK_BROWN()
- * ...
+ * @method ...
  */
 class ChatColor
 {
   // Bring in core functionality
   use crusell52/enum/TEnum;
 
+  // Define properties of a chat color
+  private $_redValue;
+  private $_greenValue;
+  private $_blueValue;
+
+  // Provide definitions for each ChatColor
+  protected static function _initializeDefinitions()
+  {
+    self::$_definitions = [
+        'LIGHT_RED' => [255, 76, 76],
+        'DARK_BROWN' => [115, 29, 29],
+        ...
+    ];
+  }
+
+  // Provide mapper which sets properties.
+  protected function _populate(array $args)
+  {
+    // Definition provides red, green, and blue value (in that order)
+    $this->_redValue = $args[0];
+    $this->_greenValue = $args[1];
+    $this->_blueValue = $args[2];
+  }
   
-
-  // Define getters
-  public function getHexCode() { ... }
-  public function getRed() { ... }
-  ...
+  // Define getters, but not setters. These are complex constants so they
+  // MUST be immutable.
+  public function getRedValue() { ... }
+  public function getBlueValue() { ... }
+  public function getGreenValue() { ... }
 }
+```
 
-// Invoking RGBColor::YELLOW() provides an instance of RBGColor which
-// represents the color yellow.
-$color = RGBColor::YELLOW();
+We've now represented a set of complex constants, each of which can be used like any other object. Invoking `ChatColor::LIGHT_RED()` provides an instance of ChatColor.
 
-// Because we have an instance of RGBColor, we can get the amount of 
-// red, green, and blue which define the color yellow.
+```php
+$color = ChatColor::LIGHT_RED();
+```
+Because we now have an instance of ChatColor, we can access its details just like any other object!
+
+```php
 $color->getRed();   // 255
 $color->getGreen(); // 255
 $color->getBlue();  // 0
+```
 
-``` 
 
 ## Ability to operate on internal values
 
