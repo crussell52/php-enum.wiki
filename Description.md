@@ -38,7 +38,6 @@ This is where php-enum comes into play; it provides a way to represent all of th
 $color = ChatColor::LIGHT_RED();
 $color->getHexCode();  // #FF4C4C
 $color->getRedValue(); // 255
+$color->getGreenValue(); // 76
 $color->getBlueValue(); // 76
-$color->getBlueValue; // 76
 ```
-
