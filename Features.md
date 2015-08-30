@@ -21,7 +21,7 @@ class DataProvider
 
 This is a sufficient solution since we just need to _identify_ each option. `getDataValue()` simply needs to react differently based on which options are given. If it receives an unknown option, it would (typically) just be ignored.
 
-However, this solution does not work as well for defining a _complex constant_.
+However, this familiar solution does not work for defining a _complex constant_.
 
 Consider a chat application which allows the user to pick 1 of 10, predefined chat colors. Identification of the color, while important, would not be enough on its own. This is where php-enum can help.
 
@@ -92,73 +92,104 @@ $color->getBlue();  // 0
 ```
 
 
-## Ability to operate on internal values
+## Ability to operate on internal values.
 
-When working with rgb colors for web-development it would be extremely useful to be able to convert one to an html color code (e.g. #ffff00).  With simple "identifiers" in the form of constants, this involves a big, long messy mapping and a utility method for performing the lookup and generating the html code.
-
-But, because every Enum value is an object instance of the Enum implentation, it can expose useful methods.
+Since every item given by the above php-enum is a `ChatColor` instance, we can also add in methods which interact with the defined properties.  For example, we can add in a method which provides the HTML hex code based on the RGB value.
 
 ```php
-
-class RGBColor
+class ChatColor
 {
-  ...
-  public function getHtmlCode() { ... }
+    ...
+    public function getHTMLHexCode() {
+        // Credit to: http://bavotasan.com/2011/convert-hex-color-to-rgb-using-php/
+        $hex = "#";
+        $hex .= str_pad(dechex($rgb[0]), 2, "0", STR_PAD_LEFT);
+        $hex .= str_pad(dechex($rgb[1]), 2, "0", STR_PAD_LEFT);
+        $hex .= str_pad(dechex($rgb[2]), 2, "0", STR_PAD_LEFT);
+
+        return $hex; // returns the hex value including the number sign (#)
+    }
 }
-
-$color = RBGColor::YELLOW();
-$color->getHtmlCode(); // #ffff00
-
-```
 
 ## Ability to type-hint
 
-It's reasonable to say that our fictional chat program has some methods that must take in an available color. Identifiers offered by constants seem sufficient here:
+It's reasonable to say that our fictional chat application has some methods that must operate based on a chat color.
 
+If we were using class constants to identify our chat colors, we would have something like this:
 ```php
 /**
+ * Generate a chat message using the given text and chat color.
+ *
  * @param string
  * @param int
  */
 function generateMessage($text, $color);
 ```
 
-But how do you constrain it to the list of available colors?  Your options are limited. You could get fancy and use reflection to see if the value is one of your class constants.... Or you can use an Enum implementation and type-hinting.
-
+By now we realize that it would be better if we just pass in an instance of `ChatColor`, so that `generateMessage()` has access to all of the color's attributes.  But there is another advantage here.  We can now *type hint* so that we absolutely know that the received value is one of the available chat colors without any additional defensive checks:
 ```php
 /**
+ * Generate a chat message using the given text and chat color.
+ *
  * @param string
- * @param RGBColor
+ * @param ChatColor
  */
-function generateMessage($text, RGBColor $color);
+function generateMessage($text, ChatColor $color);
 ```
-
-Now you ** know ** that you are always receiving one of the available colors.
 
 # Comparisons and logic switching
 
-Logic is kind of important for what we do. Identifiers make it easy for us to do stuff like if statments and switch blocks. The good news is, it's easy with Enum values too!
+Logic is kind of important for what we programmers do. Identifiers make it easy for us to do stuff like `if` statements and `switch` blocks. The good news is, it's just as easy with php-enum values too!
 
-There is a rule built into php-enum that says every time an Enum value is retrieved it must be identical to all other retrieved values by the same name.  What does that mean?  Simply put:
+Since all attributes of a php-enum are immutable, we can easily perform comparisons:
 
 ```php
-RGBColor::YELLOW() === RGBColor::YELLOW()
+ChatColor::LIGHT_RED() == ChatColor::LIGHT_RED(); // Always true
 ```
 
-That means we can do conditionals and switch blocks just fine!
-
+That means we can do conditionals and switch blocks just fine...
 ```php
 // Use in conditional
-if ($color === RGBColor::BLUE()) { ... }
+if ($color === ChatColor::LIGHT_RED()) { ... }
 
 // Use in switch block
 switch ($color)
 {
-  case RGBColor::YELLOW():
-    ...
-    break;
+    case ChatColor::LIGHT_RED():
+        ...
+        break;
+    case ChatColor::DARK_BROWN():
+        ...
+        break;
 }
 ```
+
+** Important Note **
+
+tldr; Never use PHP's _identical_ operator (`===`) when comparing php-enum values. Instead, use the _equals_ operator (`==`).
+
+Internally, php-enum will re-use the same instance every time a specific enum value is requested. So, _identical_ comparisons will often evaluate to `true`:
+
+```php
+ChatColor::LIGHT_RED() === ChatColor::LIGHT_RED(); // true
+
+$color1 = ChatColor::DARK_BROWN();
+$color2 = ChatColor::DARK_BROWN();
+$color1 === $color2; // true
+```
+
+However, a deserialized enum value will never be considered _identical_ to any other enum value:
+```php
+$color1 = ChatColor::DARK_BROWN();
+
+$colorSerial = serialize($color);
+$color2 = unserialize($colorSerial);
+
+$color1 === $color1;  // false
+$color2 === ChatColor::DARK_BROWN(); // false
+````
+
+This is an unavoidable situation due to the limitations of user-land code's influence on the deserialization process. For this reason, the  _equals_ operator (`==`) should always be used when comparing enum values.
 
 # Ability to loop over all available values.
 
