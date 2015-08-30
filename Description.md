@@ -8,7 +8,7 @@ I feel it's important to note that, while the implementation of php-enum is of m
 
 ## What is an Enum?
 
-Simply put, an `Enum` (short for `Enumeration`) is a collection of finite, predefined values.
+Simply put, an `Enum` (short for `Enumeration`) is a finite collection of predefined values.
 
 Within the context of this implementation, you can think of them as a collection of `complex constants` where each item in the collection is represented by an `immutable` instance of a specific class.
 
