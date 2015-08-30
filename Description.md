@@ -22,7 +22,7 @@ In software development a list of available values is inevitably necessary. Thes
 class ChatColors
 {
   const LIGHT_RED = 1;
-  const DARK_BLUE = 2;
+  const DARK_BROWN = 2;
   ...
 }
 
@@ -30,7 +30,7 @@ class ChatColors
 
 Often, this is sufficient but there are some limitations of this approach.
 
-In the example of `ChatColors`, the constants successfully provide a way to uniquely and uniformly identify that you want your chat text to appear as light red or dark blue.  However, they don't give us any of the functional values of a chat color such as its HTML hex code or RGB values.
+In the example of `ChatColors`, the constants successfully provide a way to uniquely and uniformly identify that you want your chat text to appear as light red or dark brown.  However, they don't give us any of the functional values of a chat color such as its HTML hex code or RGB values.
 
 This is where php-enum comes into play; it provides a way to represent all of the immutable properties of the chat colors for use in an easy and familiar way... as a class instance.
 
