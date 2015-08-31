@@ -117,6 +117,12 @@ class ChatColor
 }
 ```
 
+Now it is simple to get the HTML hex code for any enum value:
+```php
+$color = ChatColor::LIGHT_RED();
+echo $color->getHTMLHexCode(); // #ff4c4c
+```
+
 ## Ability to type-hint
 
 It's reasonable to say that our fictional chat application has some methods that must operate based on a chat color.
