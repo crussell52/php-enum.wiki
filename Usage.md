@@ -133,17 +133,17 @@ If we were using class constants to identify our chat colors, we would have some
  * Generate a chat message using the given text and chat color.
  *
  * @param string $text       The text to appear in the message.
- * @param int    $chatColor  The chat color to apply to the message. This should be 
- *                           a chat color as defined by the ChatColor::COLOR_* family
- *                           of constants. Any other value will be ignored and the
- *                           default chat color will be applied.
+ * @param int    $chatColor  The chat color to apply to the message. This should 
+ *                           be a chat color as defined by the ChatColor::COLOR_* 
+ *                           family of constants. Any other value will be ignored
+ *                           the default chat color will be applied.
  */
 function generateMessage($text, $chatColor);
 ```
 
-This implementation has a number of challenges.  As discussed earlier, it needs some internal means by which to interpret the `$chatColor` identifier. But it also needs some way to tell if the value given is an invalid chat color.
+This implementation has a couple of challenges.  As discussed earlier, it needs some internal means by which to interpret the `$chatColor` identifier to get the details of the target color. It also needs some way to tell if the value given is an invalid chat color so that it can apply the "default chat color".
 
-Instead, with our php-enum implementation of `ChatColor`, we can simply add type-hinting to the method signature.
+If we substitute our php-enum implementation of `ChatColor` from above, we can simply add type-hinting to the method signature and be done with it.
 ```php
 /**
  * Generate a chat message using the given text and chat color.
@@ -160,7 +160,7 @@ This solves both problems. The function is _given_ all of the color details and 
 
 Logic is kind of important for what we programmers do. Using constants as identifiers makes it easy for us to do stuff like `if` statements and `switch` blocks. The good news is, it's just as easy with php-enum values!
 
-Since all attributes of a php-enum are immutable, we can easily perform comparisons:
+Since all attributes of a php-enum are immutable, we can reliable perform comparisons:
 
 ```php
 ChatColor::LIGHT_RED() == ChatColor::LIGHT_RED(); // Always true
@@ -183,7 +183,7 @@ switch ($color)
 }
 ```
 
-**Important Note**
+#### Important Note
 
 **tldr;** Never use PHP's _identical_ operator (`===`) when comparing php-enum values. Instead, use the _equals_ operator (`==`).
 
@@ -197,7 +197,7 @@ $color2 = ChatColor::DARK_BROWN();
 $color1 === $color2; // true
 ```
 
-However, a deserialized enum value will never be considered _identical_ to any other enum value:
+However, a deserialized enum value will **never** be considered _identical_ to any other enum value:
 ```php
 $color1 = ChatColor::DARK_BROWN();
 
@@ -208,7 +208,7 @@ $color1 === $color1;  // false
 $color2 === ChatColor::DARK_BROWN(); // false
 ````
 
-This is an unavoidable situation due to the limitations of user-land code's influence on the deserialization process. For this reason, the  _equals_ operator (`==`) should always be used when comparing enum values.
+This is an unavoidable situation due to the limitations of user-land code's influence on the deserialization process. For this reason, the  _equals_ operator (`==`) should **always** be used when comparing enum values.
 
 ## Ability to loop over all available values.
 
