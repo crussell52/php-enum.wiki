@@ -19,9 +19,9 @@ class DataProvider
 }
 ```
 
-This is a sufficient solution since we just need to _identify_ each option. `getDataValue()` simply needs to react differently based on which options are given. If it receives an unknown option, it would (typically) just be ignored.
+This is a sufficient solution since we just need to _identify_ each option. `getDataValue()` simply needs to react differently based on which options are given. When all you need is simple identification, PHP's build in constants should be used; they solve that problem well.
 
-However, this familiar solution does not work for defining a _complex constant_.
+However, this familiar solution does not work for defining a _complex constant_...
 
 Consider a chat application which allows the user to pick 1 of 10, predefined chat colors. Identification of the color, while important, would not be enough on its own. This is where php-enum can help.
 
@@ -44,7 +44,7 @@ We can easily represent the full set of available `ChatColor` options using php-
 class ChatColor
 {
   // Bring in core functionality
-  use crusell52/enum/TEnum;
+  use CRussell52\Enum\TEnum;
 
   // Define properties of a chat color
   private $_redValue;
@@ -111,6 +111,7 @@ class ChatColor
         return $hex; // returns the hex value including the number sign (#)
     }
 }
+```
 
 ## Ability to type-hint
 
@@ -138,7 +139,7 @@ By now we realize that it would be better if we just pass in an instance of `Cha
 function generateMessage($text, ChatColor $color);
 ```
 
-# Comparisons and logic switching
+## Comparisons and logic switching
 
 Logic is kind of important for what we programmers do. Identifiers make it easy for us to do stuff like `if` statements and `switch` blocks. The good news is, it's just as easy with php-enum values too!
 
@@ -192,7 +193,7 @@ $color2 === ChatColor::DARK_BROWN(); // false
 
 This is an unavoidable situation due to the limitations of user-land code's influence on the deserialization process. For this reason, the  _equals_ operator (`==`) should always be used when comparing enum values.
 
-# Ability to loop over all available values.
+## Ability to loop over all available values.
 
 Want to paint a help screen which lists all of the available colors? Easy:
 
@@ -201,4 +202,56 @@ foreach (ChatColor::getValues() as $color)
 {
   echo '<div style="background-color:' . $color->getHtmlCode() . '">' . $color->getName() . '</div>';
 }
+```
+
+## Ability to attach interfaces.
+
+Technically speaking, this isn't really a feature of php-enum. It's really just an added benefit of representing our _complex constants_ as class instances.  Since we define our Enum as a class, we can attach an interface to it to add a degree of abstraction.
+
+For example, imagine that we have imported a library to help generate the colored messages for our chat application. The fictional library provides the following constructs:
+```php
+namespace Acme\ColoredMessages;
+
+class MessageBuilder
+{
+    public function buildMessage($text, RGBColor $color) { ... }
+}
+```
+
+```php
+namespace Acme\ColoredMessages;
+
+interface RGBColor
+{
+    /**
+     * @return array This method returns a 3-element array where the values represent a color's 
+     *               red, green, and blue values (in that order).
+     */
+    public function getRGBValue()
+}
+```
+
+We can simply adapt our `ChatColor` class from earlier to implement the new interface:
+
+```php
+class ChatColor implements Acme\ColoredMessages\RGBColor
+{
+    use CRussell52\Enum\TEnum;
+
+    // php-enum implementation
+    ...
+
+    // RGBColor implementation
+    public function getRGBValue()
+    {
+        return [$this->_redValue, $this->_greenValue, $this->_blueValue];
+    }
+}
+```
+
+And then we can use any of the enum values to interact with the library:
+
+```php
+$msgBuilder = new Acme\ColoredMessages\MessageBuilder();
+$msgBuilder->buildMessage($someText, ChatColor::LIGHT_RED());
 ```
