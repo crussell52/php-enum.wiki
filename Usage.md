@@ -141,7 +141,7 @@ function generateMessage($text, ChatColor $color);
 
 ## Comparisons and logic switching
 
-Logic is kind of important for what we programmers do. Identifiers make it easy for us to do stuff like `if` statements and `switch` blocks. The good news is, it's just as easy with php-enum values too!
+Logic is kind of important for what we programmers do. Using constants as identifiers makes it easy for us to do stuff like `if` statements and `switch` blocks. The good news is, it's just as easy with php-enum values!
 
 Since all attributes of a php-enum are immutable, we can easily perform comparisons:
 
@@ -152,7 +152,7 @@ ChatColor::LIGHT_RED() == ChatColor::LIGHT_RED(); // Always true
 That means we can do conditionals and switch blocks just fine...
 ```php
 // Use in conditional
-if ($color === ChatColor::LIGHT_RED()) { ... }
+if ($color == ChatColor::LIGHT_RED()) { ... }
 
 // Use in switch block
 switch ($color)
