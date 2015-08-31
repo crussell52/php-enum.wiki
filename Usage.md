@@ -1,6 +1,6 @@
-# Features 
+# Usage 
 
-This page discusses the features of this project. Each feature is explained in terms of problem/solution.
+This page discusses usage of the php-enum project.
 
 ## Representation of a set of complex constants which share the same structure.
 
