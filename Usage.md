@@ -41,40 +41,44 @@ We can easily represent the full set of available `ChatColor` options using php-
  * @method static ChatColor DARK_BROWN()
  * @method ...
  */
+<?php
+
 class ChatColor
 {
-  // Bring in core functionality
-  use CRussell52\Enum\TEnum;
+    // Bring in core php-enum functionality
+    use CRussell52\Enum\TEnum;
 
-  // Define properties of a chat color
-  private $_redValue;
-  private $_greenValue;
-  private $_blueValue;
+    // Define standard class stuff. Provide properties and getters, 
+    // but no setters because all aspects of an Enum value are 
+    // always immutable.
+    private $_redValue;
+    private $_greenValue;
+    private $_blueValue;
 
-  // Provide definitions for each ChatColor
-  protected static function _initializeDefinitions()
-  {
-    self::$_definitions = [
-        'LIGHT_RED' => [255, 76, 76],
-        'DARK_BROWN' => [115, 29, 29],
-        ...
-    ];
-  }
+    public function getRedValue() { ... }
+    public function getBlueValue() { ... }
+    public function getGreenValue() { ... }
 
-  // Provide mapper which sets properties.
-  protected function _populate(array $args)
-  {
-    // Definition provides red, green, and blue value (in that order)
-    $this->_redValue = $args[0];
-    $this->_greenValue = $args[1];
-    $this->_blueValue = $args[2];
-  }
-  
-  // Define getters, but not setters. These are complex constants so they
-  // MUST be immutable.
-  public function getRedValue() { ... }
-  public function getBlueValue() { ... }
-  public function getGreenValue() { ... }
+    // Now, provide the php-enum stuff...
+
+    // Provide definitions for each ChatColor
+    protected static function _initializeDefinitions()
+    {
+        self::$_definitions = [
+            'LIGHT_RED' => [255, 76, 76],
+            'DARK_BROWN' => [115, 29, 29],
+            ...
+        ];
+    }
+
+    // Provide mapper which sets properties.
+    protected function _populate(array $args)
+    {
+        // Definition provides red, green, and blue value (in that order)
+        $this->_redValue = $args[0];
+        $this->_greenValue = $args[1];
+        $this->_blueValue = $args[2];
+    }
 }
 ```
 
@@ -200,7 +204,7 @@ Want to paint a help screen which lists all of the available colors? Easy:
 ```php
 foreach (ChatColor::getValues() as $color)
 {
-  echo '<div style="background-color:' . $color->getHtmlCode() . '">' . $color->getName() . '</div>';
+    echo '<div style="background-color:' . $color->getHtmlCode() . '">' . $color->getName() . '</div>';
 }
 ```
 
