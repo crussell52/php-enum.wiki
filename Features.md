@@ -1,0 +1,1 @@
+This page has been moved [here](https://github.com/crussell52/php-enum/wiki/Usage).
