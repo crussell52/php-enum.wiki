@@ -132,22 +132,29 @@ If we were using class constants to identify our chat colors, we would have some
 /**
  * Generate a chat message using the given text and chat color.
  *
- * @param string
- * @param int
+ * @param string $text       The text to appear in the message.
+ * @param int    $chatColor  The chat color to apply to the message. This should be 
+ *                           a chat color as defined by the ChatColor::COLOR_* family
+ *                           of constants. Any other value will be ignored and the
+ *                           default chat color will be applied.
  */
-function generateMessage($text, $color);
+function generateMessage($text, $chatColor);
 ```
 
-By now we realize that it would be better if we just pass in an instance of `ChatColor`, so that `generateMessage()` has access to all of the color's attributes.  But there is another advantage here.  We can now *type hint* so that we absolutely know that the received value is one of the available chat colors without any additional defensive checks:
+This implementation has a number of challenges.  As discussed earlier, it needs some internal means by which to interpret the `$chatColor` identifier. But it also needs some way to tell if the value given is an invalid chat color.
+
+Instead, with our php-enum implementation of `ChatColor`, we can simply add type-hinting to the method signature.
 ```php
 /**
  * Generate a chat message using the given text and chat color.
  *
- * @param string
- * @param ChatColor
+ * @param string    $text      The text to appear in the message.
+ * @param ChatColor $chatColor The chat color to apply to the message.
  */
-function generateMessage($text, ChatColor $color);
+function generateMessage($text, ChatColor $chatColor);
 ```
+
+This solves both problems. The function is _given_ all of the color details and the type-hint guarantees that the value `$chatColor` is one of the available chat colors.
 
 ## Comparisons and logic switching
 
