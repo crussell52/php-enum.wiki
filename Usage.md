@@ -183,7 +183,7 @@ switch ($color)
 }
 ```
 
-#### Important Note
+#### ** Important Note **
 
 **tldr;** Never use PHP's _identical_ operator (`===`) when comparing php-enum values. Instead, use the _equals_ operator (`==`).
 
