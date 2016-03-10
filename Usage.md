@@ -64,7 +64,7 @@ class ChatColor
     // Provide definitions for each ChatColor
     protected static function _initializeDefinitions()
     {
-        self::$_definitions = [
+        return [
             'LIGHT_RED' => [255, 76, 76],
             'DARK_BROWN' => [115, 29, 29],
             ...
